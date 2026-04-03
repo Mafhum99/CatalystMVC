@@ -1,0 +1,31 @@
+# Apache mod_rewrite untuk URL Rewriting
+# Pastikan mod_rewrite enabled di Apache
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /CatalystMVC/
+
+    # Redirect semua request ke index.php kecuali file/folder existing
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+    # Custom 404 handler
+    ErrorDocument 404 /CatalystMVC/index.php
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
